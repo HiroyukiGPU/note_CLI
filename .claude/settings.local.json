@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rtk ls *)",
+      "Bash(go mod *)",
+      "Bash(go get *)",
+      "Bash(rtk go *)",
+      "Bash(git -C /Users/miyaderahiroyuki/Desktop/programs/go/note init)",
+      "Bash(rtk git *)",
+      "Bash(rtk grep *)",
+      "Bash(rtk read *)",
+      "Bash(go doc *)",
+      "Bash(rtk find *)",
+      "Bash(go run *)",
+      "Bash(go install *)",
+      "Bash(note *)"
+    ]
+  }
+}
