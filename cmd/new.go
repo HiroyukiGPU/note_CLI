@@ -3,6 +3,7 @@ package cmd
 import (
 	"fmt"
 	"os"
+	"path/filepath"
 
 	"github.com/miyaderahiroyuki/note/store"
 	"github.com/miyaderahiroyuki/note/tui"
@@ -17,7 +18,7 @@ var newCmd = &cobra.Command{
 		s := store.NewFileStore(NotesDir(), ArchiveDir())
 		name := args[0]
 
-		if _, err := os.Stat(fmt.Sprintf("%s/%s.md", NotesDir(), name)); err == nil {
+		if _, err := os.Stat(filepath.Join(NotesDir(), name+".md")); err == nil {
 			return fmt.Errorf("メモ '%s' は既に存在します。note open %s を使ってください", name, name)
 		}
 

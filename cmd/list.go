@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/miyaderahiroyuki/note/store"
 	"github.com/spf13/cobra"
@@ -25,23 +26,12 @@ var listCmd = &cobra.Command{
 		for _, n := range notes {
 			tags := ""
 			if len(n.Tags) > 0 {
-				tags = fmt.Sprintf(" [%s]", joinTags(n.Tags))
+				tags = fmt.Sprintf(" [%s]", strings.Join(n.Tags, ", "))
 			}
 			fmt.Printf("  %s%s\n", n.Title, tags)
 		}
 		return nil
 	},
-}
-
-func joinTags(tags []string) string {
-	result := ""
-	for i, t := range tags {
-		if i > 0 {
-			result += ", "
-		}
-		result += t
-	}
-	return result
 }
 
 func init() {
